@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Black — AI Assistant</title>
+  <link rel="stylesheet" href="/assets/css/black_theme.css">
+  <link rel="stylesheet" href="/assets/css/blackbot.css">
+  <style>
+    #sidebar {
+      position: fixed;
+      left: 0;
+      top: 60px;
+      width: 250px;
+      height: calc(100% - 60px);
+      background-color: #010146;
+      overflow-y: auto;
+      transition: transform 0.3s ease;
+      z-index: 1000;
+      padding: 10px;
+    }
+    #sidebar.collapsed { transform: translateX(-260px); }
+    #sidebar h3 { color: #00ffcc; margin-bottom: 10px; font-size: 1.1em; display: flex; justify-content: space-between; align-items: center; }
+    #sidebar ul { list-style: none; padding: 0; }
+    #sidebar li { padding: 5px; border-bottom: 1px solid #222; cursor: pointer; color: #fff; display:flex; justify-content:space-between; align-items:center;}
+    #sidebar li:hover { background: #0f0265; }
+    .del-btn { background:none; border:none; color:#ff4444; cursor:pointer; font-size:1em; }
+
+    #sidebarToggle {
+      display: none;
+      position: fixed;
+      left: 10px;
+      top: 10px;
+      z-index: 1100;
+      background: #03a911;
+      border: none;
+      padding: 8px 12px;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+
+    @media (max-width: 768px){
+      #sidebar { transform: translateX(-260px); }
+      #sidebarToggle { display: block; }
+      main.app { margin-left: 0; transition: margin-left 0.3s ease; }
+      main.app.sidebar-open { margin-left: 250px; }
+    }
+
+    #chatArea { margin-left: 260px; transition: margin-left 0.3s ease; }
+    main.app.sidebar-collapsed #chatArea { margin-left: 0; }
+    .messages { max-height: calc(100vh - 160px); overflow-y: auto; padding: 10px; }
+    .msg.user { text-align: right; color: #00ffcc; }
+    .msg.bot { text-align: left; color: #ff66cc; }
+  </style>
+</head>
+<body>
+
+  <button id="sidebarToggle">☰</button>
+
+  <div id="sidebar">
+    <h3>Chat Topics <button id="newTopicBtn" class="btn small">+ New</button></h3>
+    <ul id="chatTopics"></ul>
+  </div>
+
+   <!-- Navbar -->
+  <nav class="navbar">
+    <div class="brand">Student Companion | Team Black 🖤</div>
+     <div class="nav-right">
+      <a href="homepage.html" class="active">Home</a>
+      <a href="notes.html">Notes</a>
+      <a href="timetable.html">Timetable</a>
+      <a href="gpa.html">GPA</a>
+      <a href="profile.html">Profile</a>
+      <a href="#" id="logoutBtn">Logout</a>
+    </div>
+  </nav>
+
+  <div id="usernameDisplay" style="text-align:center; font-size:1.5em; margin-top:10px;"></div>
+  <h1 id="welcomeMsg" style="text-align:center; font-size:2em;">Welcome 👋</h1>
+
+  <main class="app">
+    <section id="chatArea" class="chat-area">
+      <ul id="messages" class="messages" role="list"></ul>
+    </section>
+
+    <form id="composer" class="composer" autocomplete="off">
+      <button type="button" id="micBtn" class="mic-btn" title="Voice input">🎤</button>
+      <input id="input" type="text" placeholder="Ask Black something..." />
+      <button id="sendBtn" class="btn" type="submit">Send</button>
+    </form>
+  </main>
+
+  <script src="/assets/js/blackbot.js"></script>
+
+</body>
+</html>
